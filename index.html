@@ -1,60 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Dodge Rush</title>
-  <style>
-    body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-           max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6;
-           color: #1a1a1a; }
-    h1 { font-size: 28px; }
-    h2 { font-size: 20px; margin-top: 32px; }
-    a { color: #3b5bdb; }
-    .muted { color: #666; font-size: 14px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dodge Rush — Tap. Dodge. Survive the Fall.</title>
+<meta name="description" content="Dodge Rush is a retro-cute infinite faller for mobile. Tap left or right to thread the gaps, chain combos, and collect pilots. Free on Google Play." />
+<meta property="og:title" content="Dodge Rush — Survive the Fall" />
+<meta property="og:description" content="A retro-cute infinite faller for mobile. Tap left or right. Dodge every gap. How far can you fall?" />
+<meta property="og:image" content="assets/icon.png" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/icon.png" />
+<style>
+  :root {
+    --bg: #1a1030;
+    --bg-alt: #241542;
+    --pink: #ff5da2;
+    --pink-dark: #d63f82;
+    --cyan: #6ee7ff;
+    --text: #f4f1fb;
+    --muted: #b6aed0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  h1, h2, .logo, .btn, .tag {
+    font-family: "Courier New", "SF Mono", Menlo, monospace;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 56px 0 64px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% -10%, var(--bg-alt) 0%, var(--bg) 60%);
+  }
+  .logo-icon {
+    width: 96px; height: 96px; border-radius: 22px;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 30px rgba(255, 93, 162, 0.35);
+  }
+  h1.title {
+    font-size: clamp(32px, 6vw, 52px);
+    margin: 0 0 6px;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  h1.title .rush { color: var(--pink); }
+  .tag {
+    color: var(--muted);
+    font-size: clamp(14px, 2.4vw, 18px);
+    margin: 0 0 32px;
+  }
+  .badges {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px;
+  }
+  .badge {
+    font-size: 13px; color: var(--muted); border: 1px solid #3a2c5c;
+    border-radius: 999px; padding: 6px 14px; background: rgba(255,255,255,0.02);
+  }
+  .cta-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px; border-radius: 12px; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--pink); color: #1a1030;
+    box-shadow: 0 8px 20px rgba(255, 93, 162, 0.35);
+  }
+  .btn-primary:hover { box-shadow: 0 12px 26px rgba(255, 93, 162, 0.5); }
+  .btn-secondary {
+    background: transparent; color: var(--text); border: 1px solid var(--cyan);
+  }
+  .btn-secondary:hover { background: rgba(110, 231, 255, 0.08); }
+
+  section { padding: 64px 0; }
+  section.alt { background: var(--bg-alt); }
+  h2.section-title {
+    font-size: clamp(22px, 4vw, 30px);
+    text-align: center;
+    margin: 0 0 44px;
+  }
+  h2.section-title .accent { color: var(--pink); }
+
+  .shots {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .shots img { border-radius: 16px; border: 1px solid #3a2c5c; }
+  .shots figcaption { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .shots figure { margin: 0; }
+
+  .features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+  }
+  .feature {
+    background: rgba(255,255,255,0.03); border: 1px solid #3a2c5c;
+    border-radius: 16px; padding: 22px;
+  }
+  .feature .icon { font-size: 26px; margin-bottom: 10px; }
+  .feature h3 { margin: 0 0 8px; font-size: 17px; color: var(--text); }
+  .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .fair-list { list-style: none; padding: 0; margin: 0; max-width: 560px; margin: 0 auto; }
+  .fair-list li {
+    padding: 10px 0 10px 30px; border-bottom: 1px solid #3a2c5c;
+    position: relative; color: var(--muted);
+  }
+  .fair-list li:last-child { border-bottom: none; }
+  .fair-list li::before {
+    content: "✓"; position: absolute; left: 0; color: var(--cyan); font-weight: 700;
+  }
+
+  .final-cta { text-align: center; }
+  .final-cta h2 { font-size: clamp(24px, 5vw, 34px); margin-bottom: 8px; }
+  .final-cta p { color: var(--muted); margin-bottom: 32px; }
+
+  footer {
+    padding: 32px 0 48px; text-align: center; color: var(--muted); font-size: 13px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--cyan); }
+  footer .links { margin-bottom: 10px; }
+  footer .links a { margin: 0 10px; }
+
+  @media (max-width: 720px) {
+    .shots { grid-template-columns: 1fr 1fr; }
+  }
+</style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p class="muted">Application: <strong>Dodge Rush</strong> (com.racorp.dodgerush)<br />
-     Last updated: July 7, 2026</p>
 
-  <p>This Privacy Policy describes how the <strong>Dodge Rush</strong> application
-     ("the App") handles user information. By using the App, you agree to the practices
-     described in this document.</p>
+<header class="hero">
+  <div class="wrap">
+    <img class="logo-icon" src="assets/icon.png" alt="Dodge Rush app icon" />
+    <h1 class="title">DODGE <span class="rush">RUSH</span></h1>
+    <p class="tag">Tap left. Tap right. Survive the fall.</p>
+    <div class="badges">
+      <span class="badge">Free to play</span>
+      <span class="badge">Ages 6+ · Family friendly</span>
+      <span class="badge">No pay-to-win</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.racorp.dodgerush" target="_blank" rel="noopener">
+        ▶ Get it on Google Play
+      </a>
+      <a class="btn btn-secondary" href="https://pixelpicked.com/game/3dTHIvl7sRm/dodge-rush" target="_blank" rel="noopener">
+        View on PixelPicked
+      </a>
+      <a class="btn btn-secondary" href="https://www.youtube.com/shorts/3QjEybjy-3Q" target="_blank" rel="noopener">
+        ▶ Watch Gameplay
+      </a>
+    </div>
+  </div>
+</header>
 
-  <h2>1. Information We Collect</h2>
-  <p>Dodge Rush <strong>does not collect any personally identifiable information</strong>
-     (name, email address, phone number, location, etc.). All game progress (scores,
-     coins, and skins) is stored only on your device.</p>
+<section>
+  <div class="wrap">
+    <h2 class="section-title">Simple to learn. <span class="accent">Impossible to master.</span></h2>
+    <p style="max-width: 640px; margin: 0 auto 40px; text-align: center; color: var(--muted);">
+      Your propeller pilot is falling — and the obstacles are rising fast. Tap left or right
+      to thread through every gap. Miss one and it's over. How far can you go?
+    </p>
+    <div class="shots">
+      <figure>
+        <img src="assets/screenshot-menu.png" alt="Dodge Rush main menu screenshot" />
+        <figcaption>Pick your pilot</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screenshot-gameplay.png" alt="Dodge Rush gameplay screenshot" />
+        <figcaption>Thread every gap</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/sharecard-547.jpg" alt="Dodge Rush share card with score 547 and the caption Can you beat me" />
+        <figcaption>Beat the high score</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/promo-download.jpg" alt="Dodge Rush promotional art with download now call to action" />
+        <figcaption>Download now</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-  <h2>2. Advertising</h2>
-  <p>The App may display ads through third-party ad networks. These ads are
-     <strong>non-personalized</strong>, in compliance with the Google Play Families
-     policy and the COPPA law. Ad networks may process device identifiers solely to
-     limit ad frequency and prevent fraud, without creating advertising profiles of
-     the user.</p>
+<section class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Why you'll <span class="accent">keep coming back</span></h2>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">⚡</div>
+        <h3>One input, pure reflex</h3>
+        <p>No tutorials, no menus to fight through. Tap the side you want to go — that's the whole game.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🔥</div>
+        <h3>Build your combo</h3>
+        <p>Chain passes without getting hit and your score multiplier climbs — x2, x3, x5, all the way to x20 and beyond.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🪂</div>
+        <h3>Collect unique pilots</h3>
+        <p>Unlock characters from a classic aviator to a mysterious NEMESIS. Earn coins and spin the wheel to discover who's next.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📅</div>
+        <h3>Daily missions &amp; streaks</h3>
+        <p>Come back every day for fresh missions and a login streak that multiplies your rewards.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <h2>3. Data Sharing</h2>
-  <p>We do not sell or share personal information with third parties. The only data
-     that may be transmitted is what ad networks require to serve non-personalized
-     ads.</p>
+<section>
+  <div class="wrap">
+    <h2 class="section-title">Fair for <span class="accent">everyone</span></h2>
+    <ul class="fair-list">
+      <li>No pay-to-win — every pilot is cosmetic only</li>
+      <li>No forced ads — watch a rewarded ad only when you want extra coins</li>
+      <li>No energy gates — retry instantly, every time</li>
+      <li>Kid-friendly — designed for ages 6+ and families</li>
+    </ul>
+  </div>
+</section>
 
-  <h2>4. Children's Audience</h2>
-  <p>Dodge Rush is designed to be suitable for all ages, including children. We comply
-     with the Google Play Families policy and do not knowingly collect personal data
-     from minors.</p>
+<section class="alt final-cta">
+  <div class="wrap">
+    <h2>How long will your streak last?</h2>
+    <p>Free to download. One rule: dodge.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.racorp.dodgerush" target="_blank" rel="noopener">
+        ▶ Get it on Google Play
+      </a>
+      <a class="btn btn-secondary" href="https://pixelpicked.com/game/3dTHIvl7sRm/dodge-rush" target="_blank" rel="noopener">
+        View on PixelPicked
+      </a>
+      <a class="btn btn-secondary" href="https://www.youtube.com/shorts/3QjEybjy-3Q" target="_blank" rel="noopener">
+        ▶ Watch Gameplay
+      </a>
+    </div>
+  </div>
+</section>
 
-  <h2>5. Data Deletion</h2>
-  <p>Because we do not store data on servers, you can delete all associated information
-     simply by uninstalling the App or clearing its data from your device settings.</p>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="https://pixelpicked.com/game/3dTHIvl7sRm/dodge-rush" target="_blank" rel="noopener">PixelPicked</a>
+      <a href="mailto:calma.feroz.inc@example.com">Contact</a>
+    </div>
+    <p>Dodge Rush · com.racorp.dodgerush · © 2026 Calma Feroz Inc.</p>
+  </div>
+</footer>
 
-  <h2>6. Changes to This Policy</h2>
-  <p>We may update this policy from time to time. Any changes will be posted on this
-     same page with a new update date.</p>
-
-  <h2>7. Contact</h2>
-  <p>If you have any questions about this Privacy Policy, contact us at:<br />
-     <a href="mailto:calma.feroz.inc@example.com">calma.feroz.inc@example.com</a></p>
 </body>
 </html>
